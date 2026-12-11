@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Command, Download, Filter, Laptop, LayoutDashboard, LogOut, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Smartphone, Sparkles, Wrench, X, Zap } from "lucide-react";
 
 type Status = "Received" | "Diagnosing" | "Awaiting approval" | "In progress" | "Ready for pickup" | "Completed";
@@ -30,7 +31,7 @@ export default function Home(){
    <div className="brand"><div className="brand-mark"><Wrench size={19}/></div><div><b>fixtrack<span>.</span></b><small>SERVICE WORKSPACE</small></div></div>
    <div className="shop-switch"><div className="shop-avatar">C</div><div><b>Care & Circuit</b><small>Repair centre · Mysuru</small></div><ChevronDown size={15}/></div>
    <div className="nav-label">WORKSPACE</div>
-   <nav><a className="nav-item active"><LayoutDashboard size={17}/> Overview</a><a className="nav-item"><Wrench size={17}/> Service tickets <span className="nav-count">{tickets.length}</span></a><a className="nav-item"><Smartphone size={17}/> Customers</a><a className="nav-item"><Laptop size={17}/> Inventory</a></nav>
+   <nav><a className="nav-item active"><LayoutDashboard size={17}/> Overview</a><a className="nav-item"><Wrench size={17}/> Service tickets <span className="nav-count">{tickets.length}</span></a><Link className="nav-item" href="/track"><Smartphone size={17}/> Customer portal</Link><a className="nav-item"><Laptop size={17}/> Inventory</a></nav>
    <div className="nav-label second">MANAGE</div>
    <nav><a className="nav-item"><Activity size={17}/> Reports</a><a className="nav-item"><Settings2 size={17}/> Settings</a></nav>
    <div className="sidebar-bottom"><div className="plan-card"><div className="plan-icon"><Zap size={15}/></div><b>Make every repair count.</b><p>Keep your service desk organised and your customers informed.</p><button onClick={()=>setNotice("You’re already using the FixTrack demo workspace.")}>Explore workspace <ChevronRight size={14}/></button></div><div className="profile"><div className="profile-avatar">PS</div><div><b>Prasad S.</b><small>Shop administrator</small></div><MoreHorizontal size={17}/></div></div>
