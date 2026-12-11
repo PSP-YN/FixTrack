@@ -6,6 +6,7 @@ import { Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown, Chevr
 
 type Status = "Received" | "Diagnosing" | "Awaiting approval" | "In progress" | "Ready for pickup" | "Completed";
 type Ticket = { id:string; customer:string; initials:string; device:string; issue:string; status:Status; date:string; amount:number; technician:string; phone:string; };
+// Fictional demo tickets: names, phone numbers and amounts are synthetic, not real customer data.
 const seed:Ticket[] = [
  {id:"FX-2026-0842",customer:"Aarav Sharma",initials:"AS",device:"MacBook Pro 14”",issue:"Battery not holding charge",status:"In progress",date:"Today, 10:42 AM",amount:8499,technician:"Rahul M.",phone:"+91 98765 43210"},
  {id:"FX-2026-0841",customer:"Meera Nair",initials:"MN",device:"iPhone 14",issue:"Cracked display replacement",status:"Awaiting approval",date:"Today, 10:18 AM",amount:12999,technician:"Unassigned",phone:"+91 98450 12345"},

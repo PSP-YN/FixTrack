@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:11,500
+FixTrack is a service workspace for small
+electronics repair shops.
+
+2
+00:00:11,850 --> 00:00:19,450
+The dashboard shows active jobs, approval waits,
+pickup-ready work, and the repair pipeline.
+
+3
+00:00:19,800 --> 00:00:27,050
+Staff create tickets with customer, phone, device,
+and reported-issue details.
+
+4
+00:00:27,400 --> 00:00:38,700
+A saved ticket gets a reference number. Search and
+status filters help staff find repairs quickly.
+
+5
+00:00:39,050 --> 00:00:47,550
+Customers use a separate tracking page. They enter
+the ticket reference to view the latest demo status.
+
+6
+00:00:47,900 --> 00:00:55,400
+Built with Next.js, React, TypeScript and Tailwind CSS;
+deployed on Vercel.
+
+7
+00:00:55,750 --> 00:01:03,250
+This MVP uses browser-local tickets and sample
+customer records in the tracking portal.
+
+8
+00:01:03,600 --> 00:01:10,300
+Shared database storage, shop authentication,
+and live notifications are planned next.
+
+9
+00:01:10,650 --> 00:01:14,450
+FixTrack. Every repair, easier to follow.

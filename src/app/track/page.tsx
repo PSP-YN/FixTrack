@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Circle, Clock3, Search, Wrench } from "lucide-react";
 
+// Hardcoded fictional records for the demo portal; not linked to dashboard localStorage tickets.
 const demo = [
  {id:"FX-2026-0842",customer:"Aarav Sharma",device:"MacBook Pro 14”",issue:"Battery not holding charge",status:"In progress",date:"11 Dec 2026",amount:"₹8,499",step:3},
  {id:"FX-2026-0839",customer:"Ananya Iyer",device:"Samsung S23",issue:"Charging port issue",status:"Ready for pickup",date:"10 Dec 2026",amount:"₹2,499",step:4},
