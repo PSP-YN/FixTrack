@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Command, Download, Filter, Laptop, LayoutDashboard, LogOut, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Smartphone, Sparkles, Wrench, X, Zap } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Download, Filter, Laptop, LayoutDashboard, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Smartphone, Sparkles, Wrench, X, Zap } from "lucide-react";
 
 type Status = "Received" | "Diagnosing" | "Awaiting approval" | "In progress" | "Ready for pickup" | "Completed";
 type Ticket = { id:string; customer:string; initials:string; device:string; issue:string; status:Status; date:string; amount:number; technician:string; phone:string; };
@@ -20,7 +20,7 @@ const statusClass=(s:Status)=>({"Received":"received","Diagnosing":"diagnosing",
 export default function Home(){
  const [tickets,setTickets]=useState<Ticket[]>(seed),[query,setQuery]=useState(""),[filter,setFilter]=useState("All tickets"),[modal,setModal]=useState(false),[detail,setDetail]=useState<Ticket|null>(null),[notice,setNotice]=useState("");
  const [form,setForm]=useState({customer:"",phone:"",device:"",issue:""});
- useEffect(()=>{const saved=localStorage.getItem("fixtrack-tickets");if(saved){try{setTickets(JSON.parse(saved))}catch{}}},[]);
+ useEffect(()=>{const saved=localStorage.getItem("fixtrack-tickets");if(saved){try{const parsed=JSON.parse(saved) as Ticket[];queueMicrotask(()=>setTickets(parsed))}catch{}}},[]);
  useEffect(()=>{localStorage.setItem("fixtrack-tickets",JSON.stringify(tickets))},[tickets]);
  const visible=useMemo(()=>tickets.filter(t=>(filter==="All tickets"||t.status===filter)&&[t.id,t.customer,t.device,t.issue].join(" ").toLowerCase().includes(query.toLowerCase())),[tickets,filter,query]);
  const count=(s:Status)=>tickets.filter(t=>t.status===s).length;
@@ -54,7 +54,7 @@ export default function Home(){
       <div className="table-footer"><span>Showing <b>{visible.length}</b> of <b>{tickets.length}</b> tickets</span><span>Updated just now <span className="refresh-dot"/></span></div>
      </section>
      <aside className="right-column">
-      <section className="panel workflow-panel"><div className="panel-heading"><div><h2>Repair pipeline</h2><p>Jobs by current stage.</p></div><button className="more-btn"><MoreHorizontal size={17}/></button></div><div className="pipeline-total"><b>{tickets.length}</b><span>total service jobs</span></div><div className="pipeline">{stages.map((s,i)=><div className="pipeline-row" key={s}><div className="pipeline-label"><span className={"pipeline-dot "+statusClass(s)}/>{s}<b>{count(s)}</b></div><div className="bar-track"><div className={"bar-fill "+statusClass(s)} style={{width:(tickets.length?count(s)/tickets.length*100:0)+"%"}}/></div></div>)}</div></section>
+      <section className="panel workflow-panel"><div className="panel-heading"><div><h2>Repair pipeline</h2><p>Jobs by current stage.</p></div><button className="more-btn"><MoreHorizontal size={17}/></button></div><div className="pipeline-total"><b>{tickets.length}</b><span>total service jobs</span></div><div className="pipeline">{stages.map((s)=><div className="pipeline-row" key={s}><div className="pipeline-label"><span className={"pipeline-dot "+statusClass(s)}/>{s}<b>{count(s)}</b></div><div className="bar-track"><div className={"bar-fill "+statusClass(s)} style={{width:(tickets.length?count(s)/tickets.length*100:0)+"%"}}/></div></div>)}</div></section>
       <section className="tip-card"><div className="tip-head"><div className="tip-spark"><Sparkles size={16}/></div><span>QUICK TIP</span></div><h3>Keep customers in the loop.</h3><p>Updating a ticket status makes the next step clear for your team. Share the ticket ID so customers can track their repair.</p><button onClick={()=>setNotice("Customer tracking is available from the ticket detail panel.")}>How tracking works <ChevronRight size={14}/></button><div className="tip-decoration">✳</div></section>
       <section className="panel activity-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your team.</p></div></div><div className="activity-list"><div className="activity-item"><div className="activity-icon green"><Check size={14}/></div><div><b>Repair marked ready</b><p>Samsung S23 · FX-0839</p><small>18 minutes ago</small></div></div><div className="activity-item"><div className="activity-icon amber"><Clock3 size={14}/></div><div><b>Estimate sent for approval</b><p>iPhone 14 · FX-0841</p><small>42 minutes ago</small></div></div><div className="activity-item"><div className="activity-icon violet"><Wrench size={14}/></div><div><b>New diagnosis started</b><p>Dell XPS 13 · FX-0840</p><small>1 hour ago</small></div></div></div></section>
      </aside>
